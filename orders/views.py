@@ -45,8 +45,10 @@ def order_create_view(request):
 			
 			if len(cart_obj) == 0 :  # اگه سبد خرید خالی بود مستقیما هدایتش کن به صفحه ی لیست محصولات
 				messages.warning(request , _('You can not proceed to checkout page because your cart is empty!'))
-				return redirect('product_list')
-			messages.success(request , _('Your Order has Saved and Done Successfully placed'))
+				# return redirect('product_list')
+			# messages.success(request , _('Your Order has Saved and Done Successfully placed'))
+				request.session['order_id'] = order_obj.id
+				return redirect('payment:payment_process')
 			
 			# پس از ثبت موفق، از ارسال دوبارهٔ فرم هنگام Refresh جلوگیری می‌کند.
 			return redirect(request.path)

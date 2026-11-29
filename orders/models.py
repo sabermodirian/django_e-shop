@@ -33,6 +33,17 @@ class Order(models.Model):
     def __str__(self):
         """شناسهٔ خوانای سفارش را برمی‌گرداند."""
         return f"سفارش شماره {self.pk}"
+    
+    def get_total_price(self) :
+	    """قیمت کل سفارش را برمی‌گرداند."""
+	    # rslt = 0
+	    # for itm in self.items_rel_ord.all():
+	    #     rslt += itm.price_prdct_ord * itm.qntt_prdct_ord
+	    # return rslt
+	    
+	    return sum(
+		    itm.qntt_prdct_ord * itm.price_prdct_ord for itm in self.items_rel_ord.all()
+	    )
 
 
 class OrderItem(models.Model):
