@@ -72,7 +72,8 @@ INSTALLED_APPS = [
 	'products',  # products.apps.ProductsConfig
 	'cart',      # cart.apps.CartConfig
 	'persian_jalali_translation', # persian_jalali_translation.apps.CartConfig
-	'orders', # orders.apps.ProductsConfig
+	'orders', # orders.apps.ProductsConfig,
+	'payment', # payment.apps.PaymentConfig,
 ]
 
 # Crispy Forms settings:

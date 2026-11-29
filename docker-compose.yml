@@ -8,8 +8,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DJANGO_DEBUG: "True"
-      DJANGO_SECRET_KEY: "django-insecure-b764$$#(&o4o((cvy!z^nsseq5@erq#e^0%5r5a(%c24*f^*sde"
+      DJANGO_DEBUG: ${DOCKER_COMPOSE_DJANGO_DEBUG}
+      DJANGO_SECRET_KEY: ${DOCKER_COMPOSE_DJANGO_SECRET_KEY}
       DB_NAME: ${POSTGRES_DB:-app}
       DB_USER: ${POSTGRES_USER:-app}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-development}
