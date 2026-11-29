@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.utils.translation import gettext as _
 from products.models import Product
+import copy
 
 '''
 بدان وآگاه باش که هربار که یک شیئ ازین کلاس Cart میسازیم
@@ -104,7 +105,7 @@ class Cart:
 	    products_objs = Product.objects.filter(id__in = prdct_ids)
 	    
 	    # یه کپی می‌گیریم تا موقع چرخش داده‌های اصلی سشن ناخواسته دستکاری نشن
-	    cart_obj_cln = self.cart.copy()  # clone or copy of Cart's object
+	    cart_obj_cln = copy.deepcopy(self.cart)  # clone or copy of Cart's object
 	    
 	    for product in products_objs :
 		    cart_obj_cln[str(product.id)]['prdct_yld_obj'] = product

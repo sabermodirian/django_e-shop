@@ -42,7 +42,7 @@ class Order(models.Model):
 	    # return rslt
 	    
 	    return sum(
-		    itm.qntt_prdct_ord * itm.price_prdct_ord for itm in self.items_rel_ord.all()
+		    itm.qntt_prdct_ordr * itm.price_prdct_ordr for itm in self.items_rel_ordr.all()
 	    )
 
 
