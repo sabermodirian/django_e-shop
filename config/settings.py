@@ -28,6 +28,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 
+# ZARINPAL merchant_id		کد ۳۶ کاراکتری اختصاصی پذیرنده String برای زرینپال
+ZARINPAL_MERCHANT_ID = env("DJANGO_ZARINPAL_MERCHANT_ID")
+
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = env.bool("DJANGO_DEBUG")
 
@@ -478,4 +481,6 @@ DEFAULT_FROM_EMAIL = "noreply@example.com"
 ACCOUNT_EMAIL_VERIFICATION = "none"
 
 SITE_ID = 1
+
+
 
